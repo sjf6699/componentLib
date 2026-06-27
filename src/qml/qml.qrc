@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/loading_kit">
+        <file>GlobalLoading.qml</file>
+    </qresource>
+</RCC>
