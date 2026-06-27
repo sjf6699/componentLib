@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ---------- 静态分析 ----------
+  cppcheck:
+    name: Static Analysis (cppcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt & cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qtbase5-dev qtdeclarative5-dev cppcheck jq
+
+      - name: Configure (generate compile_commands.json)
+        run: cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+      - name: Filter compile_commands (drop autogen entries)
+        run: |
+          # 过滤掉 build/ 下的 autogen 生成文件（mocs_compilation.cpp 等），
+          # 否则 cppcheck --project 加载会因文件不存在而报错。
+          jq '[.[] | select((.file | contains("/build/")) | not)]' \
+            build/compile_commands.json > build/cc_filtered.json
+
+      - name: Run cppcheck
+        run: |
+          set -o pipefail
+          cppcheck \
+            --project=build/cc_filtered.json \
+            --enable=warning,style,performance,portability \
+            --suppress=missingIncludeSystem \
+            --suppress=unusedFunction \
+            --suppressions-list=.cppcheck-suppressions \
+            --inline-suppr \
+            --error-exitcode=1 \
+            2>&1 | tee cppcheck-report.txt
+
+      - name: Upload cppcheck report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cppcheck-report
+          path: cppcheck-report.txt
+
+  # ---------- 编译验证 ----------
+  build:
+    name: Build (${{ matrix.build_type }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        build_type: [Debug, Release]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qtbase5-dev qtdeclarative5-dev
+
+      - name: Configure
+        run: |
+          cmake -B build \
+            -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+            -DCOMP_BUILD_LOADING_KIT=ON \
+            -DCOMP_BUILD_EXAMPLES=ON
+
+      - name: Build
+        run: cmake --build build -j$(nproc)
+
+  # ---------- 代码风格（非阻塞，先观察）----------
+  clang-format:
+    name: Code Style (clang-format)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: sudo apt-get update && sudo apt-get install -y clang-format
+
+      - name: Check formatting
+        run: |
+          find components -type f \( -name "*.cpp" -o -name "*.h" \) \
+            -print0 | xargs -0 -r clang-format --dry-run --Werror 2>&1 | tee format-report.txt || true
+          echo "::warning::clang-format 风格检查为非阻塞，详见日志"

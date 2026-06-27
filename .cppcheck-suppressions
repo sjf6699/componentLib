@@ -1,0 +1,8 @@
+# cppcheck 抑制清单
+# 每条注明原因，便于审计。新增抑制请写清理由。
+
+// Qt 信号 emit 被误判为局部变量遮蔽函数（emit 是空宏），假阳性
+shadowFunction
+
+// 单例 LoadingVm 构造函数为 private，无隐式转换风险
+noExplicitConstructor:components/loading_kit/src/loadingvm.h

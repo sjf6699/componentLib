@@ -32,7 +32,7 @@ find_package(Qt5 5.15 REQUIRED COMPONENTS Core Gui Qml Quick Concurrent)
 # ---- 组件选择开关 ----
 # 每新增组件在此加一个 option，并在下方 add_subdirectory。
 option(COMP_BUILD_EXAMPLES   "编译各组件示例 app"           ON)
-option(COMP_BUILD_LOADING_KIT "编译 LoadingKit 组件"        ON)
+option(COMP_BUILD_LOADING_KIT "编译 LoadingKit 组件"       ON)
 
 # 已启用组件列表（供状态汇总与下游使用）
 set(COMP_ENABLED_COMPONENTS "")

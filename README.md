@@ -1,5 +1,7 @@
 # ComponentLib
 
+![CI](https://github.com/sjf6699/componentLib/actions/workflows/ci.yml/badge.svg)
+
 可复用 Qt/C++ 组件库集合。每个组件独立目录，自带 CMake、示例 app 与文档；顶层 CMake 按开关选择编译哪些组件。
 
 ## 组件清单
@@ -78,3 +80,29 @@ conan build . -pr:b default -s build_type=Debug
 - 组件入口 `CMakeLists.txt` 只做 `add_subdirectory(src)` + 条件 `add_subdirectory(example)`。
 - 命名空间隔离：组件库目标名加组件前缀，避免跨组件冲突（如 `loading_kit`）。
 - Qt 依赖在顶层统一 `find_package`，组件内直接用 `Qt5::*` 目标。
+
+## CI 流水线
+
+推送到 `main` 或提 PR 时自动触发（[.github/workflows/ci.yml](.github/workflows/ci.yml)）：
+
+| Job | 说明 | 是否阻塞 |
+|---|---|---|
+| **cppcheck** | 基于 `compile_commands.json` 的静态分析（warning/style/performance/portability），报告上传为 artifact | ✅ 阻塞 |
+| **build** | Debug/Release 两种模式编译验证 | ✅ 阻塞 |
+| **clang-format** | 代码风格检查（`.clang-format`） | ⚠️ 非阻塞（先观察） |
+
+本地跑 cppcheck：
+```bash
+cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+jq '[.[] | select((.file | contains("/build/")) | not)]' \
+  build/compile_commands.json > build/cc_filtered.json
+cppcheck --project=build/cc_filtered.json \
+  --enable=warning,style,performance,portability \
+  --suppress=missingIncludeSystem --suppress=unusedFunction \
+  --suppressions-list=.cppcheck-suppressions \
+  --inline-suppr --error-exitcode=1
+```
+
+> 过滤 `/build/` 条目是为跳过 autogen 生成的 mocs 文件（否则 cppcheck 加载报错）。
+> 误报可在源码行内用 `// cppcheck-suppress id` 抑制（`--inline-suppr` 已开），
+> 或在 [.cppcheck-suppressions](.cppcheck-suppressions) 中按 id/文件追加并注明原因。
