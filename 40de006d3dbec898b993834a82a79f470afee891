@@ -1,0 +1,62 @@
+app/main.qml
+  49e02e50cc629a6e 1-62
+app/CMakeLists.txt
+  49e02e50cc629a6e 1-16
+src/loading_kit.h
+  49e02e50cc629a6e 1-21
+src/loadingguard.h
+  49e02e50cc629a6e 1-53
+app/demovm.h
+  49e02e50cc629a6e 1-44
+conanfile.py
+  49e02e50cc629a6e 1-36
+src/qml/qml.qrc
+  49e02e50cc629a6e 1-5
+src/loadingvm.h
+  49e02e50cc629a6e 1-45
+app/main.cpp
+  49e02e50cc629a6e 1-29
+CMakeLists.txt
+  49e02e50cc629a6e 1-42
+src/asynctaskhelper.cpp
+  49e02e50cc629a6e 1-37
+app/app.qrc
+  49e02e50cc629a6e 1-5
+src/qml/GlobalLoading.qml
+  49e02e50cc629a6e 1-124
+src/loadingvm.cpp
+  49e02e50cc629a6e 1-42
+.gitignore
+  49e02e50cc629a6e 1-27
+src/loading_global.h
+  49e02e50cc629a6e 1-16
+README.md
+  49e02e50cc629a6e 1-72
+src/loadingguard.cpp
+  49e02e50cc629a6e 1-37
+src/CMakeLists.txt
+  49e02e50cc629a6e 1-57
+src/asynctaskhelper.h
+  49e02e50cc629a6e 1-167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "40de006d3dbec898b993834a82a79f470afee891",
+  "prompts": {
+    "49e02e50cc629a6e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3d30f08-6aa3-4d63-afec-35706c3ea9e6",
+        "model": "glm-5.2"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 939,
+      "total_deletions": 2,
+      "accepted_lines": 937,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/193081016bc69367744a78f1001344169b03d655fbd5c17e383185d3d665223f"
+    }
+  }
+}
