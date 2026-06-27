@@ -1,0 +1,26 @@
+src/CMakeLists.txt
+  49e02e50cc629a6e 16-17
+src/loadingvm.cpp
+  49e02e50cc629a6e 3-9,23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "9c119a31744f491c9b6a94aedc4d063da1ecc8ab",
+  "prompts": {
+    "49e02e50cc629a6e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3d30f08-6aa3-4d63-afec-35706c3ea9e6",
+        "model": "glm-5.2"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 13,
+      "total_deletions": 5,
+      "accepted_lines": 10,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/223efe0a43a4fe45dd486f0d4a044f9febb81f5c119747ff4e554d50f334db5d"
+    }
+  }
+}
