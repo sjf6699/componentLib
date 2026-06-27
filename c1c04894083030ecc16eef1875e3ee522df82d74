@@ -1,0 +1,50 @@
+.github/workflows/ci.yml
+  49e02e50cc629a6e 1-92
+.cppcheck-suppressions
+  49e02e50cc629a6e 1-8
+.clang-format
+  49e02e50cc629a6e 1-31
+CMakeLists.txt
+  h_9ec10ec08f8fec 35
+README.md
+  49e02e50cc629a6e 3-4,83-108
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "c1c04894083030ecc16eef1875e3ee522df82d74",
+  "prompts": {
+    "49e02e50cc629a6e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3d30f08-6aa3-4d63-afec-35706c3ea9e6",
+        "model": "glm-5.2"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 167,
+      "total_deletions": 8,
+      "accepted_lines": 159,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/bda09b519eea5b008e7e9685f8dfb117286fbcc26a1b4744acf06524365ad621"
+    },
+    "fbd0a7434a0e56c7": {
+      "agent_id": {
+        "tool": "known_human",
+        "id": "known_human_session",
+        "model": "unknown"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 3,
+      "total_deletions": 3,
+      "accepted_lines": 0,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_9ec10ec08f8fec": {
+      "author": "sunjingfeng"
+    }
+  }
+}
