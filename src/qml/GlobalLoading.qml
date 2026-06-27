@@ -64,8 +64,7 @@ Item {
     Rectangle {
         id: loadingWidget
         parent: root.loadingParent
-        width: root.loadingWidth
-        height: root.loadingHeight
+        anchors.fill: parent        // 填充实际遮罩区域，转圈/文字自然居中
         z: 999
         visible: false
         color: "#88000000"

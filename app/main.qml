@@ -7,12 +7,6 @@ Window {
     visible: true
     title: "LoadingKit Demo"
 
-    // 全局 Loading 控件，遮罩整窗
-    Loader {
-        source: "qrc:/loading_kit/GlobalLoading.qml"
-        anchors.fill: parent
-    }
-
     Column {
         anchors.centerIn: parent
         spacing: 16
@@ -44,6 +38,12 @@ Window {
                 }
             }
         }
+    }
+
+    // 全局 Loading 控件，放在最后确保遮罩在最上层
+    Loader {
+        source: "qrc:/loading_kit/GlobalLoading.qml"
+        anchors.fill: parent
     }
 
     // 范式三：QML 侧用唯一 key 手动控制（必须带 key，禁匿名）
