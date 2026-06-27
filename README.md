@@ -1,51 +1,55 @@
-# LoadingKit
+# ComponentLib
 
-可复用的 Qt/C++ Loading 组件库。蒸馏自 axi_editor 的 loading 实现，修补了 key 机制架空、show/hide 跨层散落等问题。
+可复用 Qt/C++ 组件库集合。每个组件独立目录，自带 CMake、示例 app 与文档；顶层 CMake 按开关选择编译哪些组件。
 
-## 组成
+## 组件清单
 
-| 模块 | 文件 | 职责 |
-|---|---|---|
-| 控件层 | `src/qml/GlobalLoading.qml` | 唯一可视控件：key 计数 + 200ms 防闪 + 5min 超时 |
-| 桥接层 | `src/loadingvm.{h,cpp}` | C++↔QML 信号中转单例，只 emit |
-| 工具层 | `src/loadingguard.{h,cpp}` | RAII 自动 show/hide，唯一 key |
-| 工具层 | `src/asynctaskhelper.{h,cpp}` | QtConcurrent + 线程池，三范式 |
+| 组件 | 目录 | 功能简介 | 状态 |
+|---|---|---|---|
+| **LoadingKit** | [components/loading_kit](components/loading_kit) | 全局 Loading 控件 + RAII 自动管理 + 异步任务执行器。key 计数防并发误关、200ms 防闪烁、5min 超时兜底；三范式覆盖阻塞取值/真异步/QML 手动。 | ✅ 可用 |
 
-## 三条使用范式
+> 新增组件时在此表格追加一行，并在顶层 `CMakeLists.txt` 增加 `option(COMP_BUILD_XXX ...)` 与 `add_subdirectory`。
 
-### 范式一：阻塞取值（重活中等时长）
-```cpp
-void foo() {
-    ais::loading::LoadingGuard guard("处理中");
-    auto ret = ais::loading::AsyncTaskRunner<QVariant>::runWithEventLoop(task, 10000);
-}
+## 目录结构
+
 ```
-
-### 范式二：真异步（长任务 10s+）
-```cpp
-auto guard = std::make_shared<ais::loading::LoadingGuard>("导入中");
-ais::loading::AsyncTaskRunner<void>::run(task, [guard]() {
-    guard->hide();   // 完成回调里关
-});
-```
-
-### 范式三：QML 手动（必须带唯一 key）
-```js
-var key = "qml_" + Date.now()
-LoadingVm.show(key, "导出中")
-// 完成后:
-LoadingVm.hide(key)
+componentLib/
+├── CMakeLists.txt                 # 顶层：组件选择开关 + 状态汇总
+├── README.md                      # 本文件：组件索引
+├── conanfile.py                   # conan2 构建/打包
+└── components/
+    └── loading_kit/               # 每个组件一个目录
+        ├── CMakeLists.txt         # 组件入口：build lib + 可选 example
+        ├── README.md              # 组件文档
+        ├── src/                   # 库源码 + qml 资源
+        └── example/               # 示例 app（自带 CMake）
 ```
 
 ## 构建
 
 依赖：Qt 5.15、CMake ≥ 3.16、Conan 2（可选）。
 
+### 选择编译哪些组件
+
+通过 CMake option 控制（默认全开）：
+
+```bash
+cmake -B build \
+  -DCMAKE_PREFIX_PATH=/opt/Qt5.15.2/5.15.2/gcc_64 \
+  -DCOMP_BUILD_LOADING_KIT=ON \
+  -DCOMP_BUILD_EXAMPLES=ON
+cmake --build build -j$(nproc)
+```
+
+| Option | 默认 | 说明 |
+|---|---|---|
+| `COMP_BUILD_LOADING_KIT` | ON | 编译 LoadingKit 组件 |
+| `COMP_BUILD_EXAMPLES` | ON | 编译各组件的示例 app |
+
 ### 纯 CMake
 ```bash
 cmake -B build -DCMAKE_PREFIX_PATH=/opt/Qt5.15.2/5.15.2/gcc_64
-cmake --build build
-./app/loading_kit_demo   # 示例
+cmake --build build -j$(nproc)
 ```
 
 ### Conan
@@ -53,20 +57,24 @@ cmake --build build
 conan build . -pr:b default -s build_type=Debug
 ```
 
-## 集成到宿主项目
+## 新增组件流程
 
-1. 链接 `loading_kit` 静态库，`#include "loading_kit.h"`。
-2. QML 引擎注册：`ctx->setContextProperty("LoadingVm", ais::loading::LoadingVm::instance());`
-3. 宿主 QML 里挂载控件：
-   ```qml
-   Loader { source: "qrc:/loading_kit/GlobalLoading.qml"; anchors.fill: parent }
+1. 在 `components/` 下新建目录，如 `components/xxx/`。
+2. 按 `loading_kit` 的结构建：`CMakeLists.txt`（入口）、`README.md`、`src/`、`example/`。
+3. 顶层 `CMakeLists.txt` 增加：
+   ```cmake
+   option(COMP_BUILD_XXX "编译 XXX 组件" OFF)
+   if(COMP_BUILD_XXX)
+       add_subdirectory(components/xxx)
+       list(APPEND COMP_ENABLED_COMPONENTS xxx)
+   endif()
    ```
-4. 控件层 `GlobalLoading.qml` 内的 `Rectangle` 可替换为项目自带全屏 loading。
+4. 顶层 `README.md` 组件清单表格追加一行。
+5. `conanfile.py` 的 `package_info` 补充新组件的 libs/requires（如需 conan 打包）。
 
-## 规范
+## 组件规范
 
-- C++ 长/中等任务一律用范式一/二，禁止裸调 `LoadingVm::show/hide`。
-- QML 入口用范式三且**必须带唯一 key**，禁止匿名 `show()`/`hide()`。
-- 后端业务层**禁止直接 `hide()`**，hide 责任归发起方（guard 或回调）。
-- 长任务（>1s）必须跑工作线程/线程池，禁止在 GUI 线程干重活。
-- `runWithEventLoop` 不在 QML 上下文调用；超时 try-catch。
+- 每个组件**独立可编译**：`src/CMakeLists.txt` 产出库，`example/CMakeLists.txt` 产出示例，互不依赖其他组件。
+- 组件入口 `CMakeLists.txt` 只做 `add_subdirectory(src)` + 条件 `add_subdirectory(example)`。
+- 命名空间隔离：组件库目标名加组件前缀，避免跨组件冲突（如 `loading_kit`）。
+- Qt 依赖在顶层统一 `find_package`，组件内直接用 `Qt5::*` 目标。
