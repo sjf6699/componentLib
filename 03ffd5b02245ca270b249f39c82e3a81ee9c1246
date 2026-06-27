@@ -1,0 +1,26 @@
+src/qml/GlobalLoading.qml
+  49e02e50cc629a6e 67
+app/main.qml
+  49e02e50cc629a6e 43-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "03ffd5b02245ca270b249f39c82e3a81ee9c1246",
+  "prompts": {
+    "49e02e50cc629a6e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3d30f08-6aa3-4d63-afec-35706c3ea9e6",
+        "model": "glm-5.2"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 8,
+      "total_deletions": 9,
+      "accepted_lines": 7,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/30fa5ae3bc607fa975b31536a61da0b413f29f66c13192cde7a3e6ac1ee89dbd"
+    }
+  }
+}
