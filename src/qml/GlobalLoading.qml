@@ -1,4 +1,5 @@
 import QtQuick 2.15
+import QtQml 2.15
 
 /**
  * GlobalLoading.qml —— 全局 Loading 控件
@@ -79,6 +80,7 @@ Item {
         Binding on visible {
             value: false
             when: root._activeKey === null
+            restoreMode: Binding.RestoreBinding
         }
         // 5min 超时兜底
         Timer {
