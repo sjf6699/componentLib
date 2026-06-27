@@ -1,0 +1,32 @@
+CMakeLists.txt
+  49e02e50cc629a6e 2,4,8,21,32-35,37-38,40-43,45-58
+components/loading_kit/CMakeLists.txt
+  49e02e50cc629a6e 1-8
+README.md
+  49e02e50cc629a6e 1,3,5,7-9,11,13-14,16-25,32,34-48,52,60,62-70,72-73,75,77-80
+components/loading_kit/README.md
+  49e02e50cc629a6e 42,44,46-49,52
+conanfile.py
+  49e02e50cc629a6e 5-6,8,15-16,34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "1acd4881ba1ad62a9bd9470e20bfee5d95fb9e27",
+  "prompts": {
+    "49e02e50cc629a6e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3d30f08-6aa3-4d63-afec-35706c3ea9e6",
+        "model": "glm-5.2"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 109,
+      "total_deletions": 75,
+      "accepted_lines": 109,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/16a7b2d27d6a3634283034877a5a637afb487fcd1fb1ce5189516990e7e240f9"
+    }
+  }
+}
