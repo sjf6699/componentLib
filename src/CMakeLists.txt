@@ -13,8 +13,8 @@ set(LOADING_KIT_HEADERS
     asynctaskhelper.h
 )
 
-# QML 资源
-qt5_add_resources(LOADING_KIT_QRC qml/qml.qrc)
+# QML 资源（资源名 loadingkit，由 Q_INIT_RESOURCE(loadingkit) 强制链接）
+qt5_add_resources(LOADING_KIT_QRC qml/loadingkit.qrc)
 
 add_library(loading_kit STATIC
     ${LOADING_KIT_SOURCES}
