@@ -80,7 +80,6 @@ Item {
         Binding on visible {
             value: false
             when: root._activeKey === null
-            restoreMode: Binding.RestoreBinding
         }
         // 5min 超时兜底
         Timer {
