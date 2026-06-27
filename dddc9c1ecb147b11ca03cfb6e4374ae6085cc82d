@@ -1,0 +1,22 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "dddc9c1ecb147b11ca03cfb6e4374ae6085cc82d",
+  "prompts": {
+    "49e02e50cc629a6e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3d30f08-6aa3-4d63-afec-35706c3ea9e6",
+        "model": "glm-5.2"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 1,
+      "accepted_lines": 0,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/91c2c5d942d3cde4aa13f5068ff172cd1b233bd6be64b7fa7899b296684c29b9"
+    }
+  }
+}
