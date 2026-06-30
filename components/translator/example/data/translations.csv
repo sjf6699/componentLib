@@ -1,0 +1,7 @@
+V0.1 demo,中文简体,中文繁体,英文,日语
+index,zh_CN,zh_TW,en-US,ja_JP
+greeting,你好,你好,Hello,こんにちは
+farewell,再见,再見,Goodbye,さようなら
+item_count,项目数：%1,項目數：%1,Item count: %1,アイテム数：%1
+"comma, field",含逗号字段,含逗號欄位,"has, comma",カンマ含む
+missing_demo,缺失译文演示,缺失譯文演示,,

@@ -1,0 +1,18 @@
+#ifndef TRANSLATOR_GLOBAL_H
+#define TRANSLATOR_GLOBAL_H
+
+#include <QtGlobal>
+
+// 静态库默认导出符号为空；如需构建共享库，定义 TRANSLATOR_SHARED，
+// 库内编译时再加 TRANSLATOR_BUILD_LIB，使符号为 Q_DECL_EXPORT。
+#if defined(TRANSLATOR_SHARED)
+#if defined(TRANSLATOR_BUILD_LIB)
+#define TRANSLATOR_EXPORT Q_DECL_EXPORT
+#else
+#define TRANSLATOR_EXPORT Q_DECL_IMPORT
+#endif
+#else
+#define TRANSLATOR_EXPORT
+#endif
+
+#endif // TRANSLATOR_GLOBAL_H
