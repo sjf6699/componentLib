@@ -1,0 +1,77 @@
+components/msgbus/src/bus.h
+  08868bcdb4f7b0cc 1-70
+components/msgbus/src/threads.cpp
+  08868bcdb4f7b0cc 1-28
+components/msgbus/src/msgbus_global.h
+  08868bcdb4f7b0cc 1-18
+components/msgbus/src/bus.cpp
+  08868bcdb4f7b0cc 1-177
+components/msgbus/tests/CMakeLists.txt
+  08868bcdb4f7b0cc 1-6
+components/msgbus/src/object.cpp
+  08868bcdb4f7b0cc 1-61
+components/msgbus/CMakeLists.txt
+  08868bcdb4f7b0cc 1-30
+components/msgbus/src/threads.h
+  08868bcdb4f7b0cc 1-35
+components/msgbus/src/CMakeLists.txt
+  08868bcdb4f7b0cc 1-16
+components/msgbus/example/CMakeLists.txt
+  08868bcdb4f7b0cc 1-2
+components/msgbus/DESIGN.md
+  08868bcdb4f7b0cc 1-527
+components/msgbus/src/message.h
+  08868bcdb4f7b0cc 1-36
+components/msgbus/src/msgbus_kit.h
+  08868bcdb4f7b0cc 1-37
+components/msgbus/src/object.h
+  08868bcdb4f7b0cc 1-97
+components/msgbus/tests/test_msgbus.cpp
+  08868bcdb4f7b0cc 1-147
+components/msgbus/example/main.cpp
+  08868bcdb4f7b0cc 1-88
+components/msgbus/README.md
+  08868bcdb4f7b0cc 1-137
+CMakeLists.txt
+  h_9ec10ec08f8fec 40
+  08868bcdb4f7b0cc 57-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "17344c3c1272cd49a4d83064f0640c1eda3a489a",
+  "prompts": {
+    "08868bcdb4f7b0cc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93c0a107-6128-46f6-ab00-7d68cf1991a0",
+        "model": "glm-5.2"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 1666,
+      "total_deletions": 148,
+      "accepted_lines": 1517,
+      "overriden_lines": 1,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/2573993d14590050e735f45adaa0a8c6903f8b8a52be096dcf9a4c54db6e2e49"
+    },
+    "fbd0a7434a0e56c7": {
+      "agent_id": {
+        "tool": "known_human",
+        "id": "known_human_session",
+        "model": "unknown"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 1,
+      "total_deletions": 1,
+      "accepted_lines": 0,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_9ec10ec08f8fec": {
+      "author": "sunjingfeng"
+    }
+  }
+}
