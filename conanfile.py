@@ -9,6 +9,8 @@ class ComponentLib(ConanFile):
     settings = "os", "arch", "compiler", "build_type"
     generators = "CMakeToolchain", "CMakeDeps"
     no_copy_source = True
+    options = {"tests": [True, False]}
+    default_options = {"tests": False}
     # Qt 通过系统安装路径 / CMAKE_PREFIX_PATH 提供，不在 conan 里声明依赖；
     # 如需用 conan 管理 Qt，可在此 self.requires("qt/5.15.x@...")
 
@@ -23,7 +25,9 @@ class ComponentLib(ConanFile):
 
     def build(self):
         cmake = CMake(self)
-        cmake.configure()
+        # 把 conan option tests 映射到 CMake 的 COMP_BUILD_TESTS，
+        # 用户用 -o component_lib/*:tests=True 即可让 conan build 编译各组件单测。
+        cmake.configure(variables={"COMP_BUILD_TESTS": "ON" if self.options.tests else "OFF"})
         cmake.build()
 
     def package(self):
@@ -31,7 +35,9 @@ class ComponentLib(ConanFile):
         cmake.install()
 
     def package_info(self):
-        # 默认导出 loading_kit；新增组件在此补充 libs 与 requires。
-        self.cpp_info.libs = ["loading_kit"]
-        self.cpp_info.requires = ["Qt5::Core", "Qt5::Gui", "Qt5::Qml",
-                                  "Qt5::Quick", "Qt5::Concurrent"]
+        # 各组件独立导出；新增组件在此补充 components。
+        self.cpp_info.components["loading_kit"].libs = ["loading_kit"]
+        self.cpp_info.components["loading_kit"].requires = \
+            ["Qt5::Core", "Qt5::Gui", "Qt5::Qml", "Qt5::Quick", "Qt5::Concurrent"]
+        self.cpp_info.components["translator"].libs = ["translator"]
+        self.cpp_info.components["translator"].requires = ["Qt5::Core", "Qt5::Qml"]
