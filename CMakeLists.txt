@@ -14,6 +14,9 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
+# 启用 ctest(COMP_BUILD_TESTS=ON 时各组件 tests/ 下的 add_test 生效)
+enable_testing()
+
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
     set(CMAKE_BUILD_TYPE Debug CACHE STRING "" FORCE)
 endif()
@@ -33,6 +36,8 @@ find_package(Qt5 5.15 REQUIRED COMPONENTS Core Gui Qml Quick Concurrent)
 # 每新增组件在此加一个 option，并在下方 add_subdirectory。
 option(COMP_BUILD_EXAMPLES   "编译各组件示例 app"           ON)
 option(COMP_BUILD_LOADING_KIT "编译 LoadingKit 组件"       ON)
+option(COMP_BUILD_TRANSLATOR  "编译 Translator 组件"       ON)
+option(COMP_BUILD_TESTS       "编译各组件单测"              OFF)
 
 # 已启用组件列表（供状态汇总与下游使用）
 set(COMP_ENABLED_COMPONENTS "")
@@ -41,6 +46,11 @@ set(COMP_ENABLED_COMPONENTS "")
 if(COMP_BUILD_LOADING_KIT)
     add_subdirectory(components/loading_kit)
     list(APPEND COMP_ENABLED_COMPONENTS loading_kit)
+endif()
+
+if(COMP_BUILD_TRANSLATOR)
+    add_subdirectory(components/translator)
+    list(APPEND COMP_ENABLED_COMPONENTS translator)
 endif()
 
 # ---- 新组件模板（取消注释并按需修改）----
@@ -55,4 +65,5 @@ list(LENGTH COMP_ENABLED_COMPONENTS _comp_count)
 message(STATUS "========== ComponentLib ==========")
 message(STATUS "Enabled components (${_comp_count}): ${COMP_ENABLED_COMPONENTS}")
 message(STATUS "Examples: ${COMP_BUILD_EXAMPLES}")
+message(STATUS "Tests: ${COMP_BUILD_TESTS}")
 message(STATUS "==================================")

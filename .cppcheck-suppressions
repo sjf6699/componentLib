@@ -6,3 +6,10 @@ shadowFunction
 
 // 单例 LoadingVm 构造函数为 private，无隐式转换风险
 noExplicitConstructor:components/loading_kit/src/loadingvm.h
+
+// Trans 的 public slots / signals 是 Qt 标准宏用法（Q_OBJECT），
+// cppcheck 未识别 slots 关键字，误报 unknownMacro
+unknownMacro:components/translator/src/trans.h
+
+// QtTest AUTOMOC 生成的 .moc 文件含 #error 检测，被 cppcheck 误报（生成文件，非源码）
+preprocessorErrorDirective:*.moc

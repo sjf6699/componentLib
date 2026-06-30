@@ -9,6 +9,7 @@
 | 组件 | 目录 | 功能简介 | 状态 |
 |---|---|---|---|
 | **LoadingKit** | [components/loading_kit](components/loading_kit) | 全局 Loading 控件 + RAII 自动管理 + 异步任务执行器。key 计数防并发误关、200ms 防闪烁、5min 超时兜底；三范式覆盖阻塞取值/真异步/QML 手动。 | ✅ 可用 |
+| **Translator** | [components/translator](components/translator) | 基于 CSV 的多语言翻译组件（`Tool::Trans`），继承 `QTranslator`。C++ `trans()` + QML `qsTr()` 双路径，全语言内存零 IO 切换，目录扫描 + 手动追加，缺 key/重复 key 告警，运行时热加载，读写锁线程安全。 | ✅ 可用 |
 
 > 新增组件时在此表格追加一行，并在顶层 `CMakeLists.txt` 增加 `option(COMP_BUILD_XXX ...)` 与 `add_subdirectory`。
 
@@ -46,7 +47,9 @@ cmake --build build -j$(nproc)
 | Option | 默认 | 说明 |
 |---|---|---|
 | `COMP_BUILD_LOADING_KIT` | ON | 编译 LoadingKit 组件 |
+| `COMP_BUILD_TRANSLATOR` | ON | 编译 Translator 组件 |
 | `COMP_BUILD_EXAMPLES` | ON | 编译各组件的示例 app |
+| `COMP_BUILD_TESTS` | OFF | 编译各组件单测 |
 
 ### 纯 CMake
 ```bash
