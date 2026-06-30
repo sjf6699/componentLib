@@ -1,0 +1,34 @@
+.cppcheck-suppressions
+  42d985b536d0a026 9-15
+README.md
+  42d985b536d0a026 12,50,52
+CMakeLists.txt
+  42d985b536d0a026 17-19,40,51-53,68
+  h_9ec10ec08f8fec 39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "f271170899762feb01d628c9392792b50ee3d56a",
+  "prompts": {
+    "42d985b536d0a026": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa3147aa-9ab7-469e-af2f-c6f4c7234ab1",
+        "model": "glm-5.2"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 47,
+      "overriden_lines": 1,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/2759f17a894c29b0ef22b2dda31c9db81465c1f07e29615d26dd3eb74a0b3b1f"
+    }
+  },
+  "humans": {
+    "h_9ec10ec08f8fec": {
+      "author": "sunjingfeng"
+    }
+  }
+}
