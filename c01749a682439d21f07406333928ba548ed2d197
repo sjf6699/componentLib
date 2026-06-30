@@ -1,0 +1,24 @@
+components/loading_kit/CMakeLists.txt
+  42d985b536d0a026 2-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "c01749a682439d21f07406333928ba548ed2d197",
+  "prompts": {
+    "42d985b536d0a026": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa3147aa-9ab7-469e-af2f-c6f4c7234ab1",
+        "model": "glm-5.2"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 16,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/2759f17a894c29b0ef22b2dda31c9db81465c1f07e29615d26dd3eb74a0b3b1f"
+    }
+  }
+}
