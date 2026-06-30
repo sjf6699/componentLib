@@ -1,0 +1,76 @@
+components/translator/CMakeLists.txt
+  42d985b536d0a026 1-30
+components/translator/src/translation_kit.h
+  42d985b536d0a026 1-27
+components/translator/src/csvtranslationreader.h
+  42d985b536d0a026 1-48
+components/translator/example/data/translations.csv
+  42d985b536d0a026 1-7
+components/translator/tests/CMakeLists.txt
+  42d985b536d0a026 1-9
+components/translator/src/translation_global.h
+  42d985b536d0a026 1-9,11,13,17-18
+components/translator/example/app.qrc
+  42d985b536d0a026 1-5
+components/translator/README.md
+  42d985b536d0a026 1-134
+components/translator/example/main.qml
+  42d985b536d0a026 1-80
+components/translator/example/demovm.h
+  42d985b536d0a026 1-25
+components/translator/src/csvtranslationreader.cpp
+  42d985b536d0a026 1-135
+components/translator/example/CMakeLists.txt
+  42d985b536d0a026 1-19
+components/translator/tests/test_csvreader.cpp
+  42d985b536d0a026 1-94
+components/translator/src/CMakeLists.txt
+  42d985b536d0a026 1-46
+components/translator/tests/test_trans.cpp
+  42d985b536d0a026 1-93
+components/translator/src/trans.cpp
+  42d985b536d0a026 1-236
+components/translator/src/trans.h
+  42d985b536d0a026 1-136
+components/translator/example/main.cpp
+  42d985b536d0a026 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.3",
+  "base_commit_sha": "ed3fba581781e57df3117e7c9b6a655ca1ba3029",
+  "prompts": {
+    "42d985b536d0a026": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa3147aa-9ab7-469e-af2f-c6f4c7234ab1",
+        "model": "glm-5.2"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 1206,
+      "total_deletions": 11,
+      "accepted_lines": 1216,
+      "overriden_lines": 3,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/2759f17a894c29b0ef22b2dda31c9db81465c1f07e29615d26dd3eb74a0b3b1f"
+    },
+    "fbd0a7434a0e56c7": {
+      "agent_id": {
+        "tool": "known_human",
+        "id": "known_human_session",
+        "model": "unknown"
+      },
+      "human_author": "sunjingfeng <sunjingfeng@makerray.com>",
+      "messages": [],
+      "total_additions": 4,
+      "total_deletions": 4,
+      "accepted_lines": 0,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_9ec10ec08f8fec": {
+      "author": "sunjingfeng"
+    }
+  }
+}
