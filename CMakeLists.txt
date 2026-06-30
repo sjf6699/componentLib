@@ -37,6 +37,7 @@ find_package(Qt5 5.15 REQUIRED COMPONENTS Core Gui Qml Quick Concurrent)
 option(COMP_BUILD_EXAMPLES   "编译各组件示例 app"           ON)
 option(COMP_BUILD_LOADING_KIT "编译 LoadingKit 组件"       ON)
 option(COMP_BUILD_TRANSLATOR  "编译 Translator 组件"       ON)
+option(COMP_BUILD_MSGBUS      "编译 MsgBus 组件"           ON)
 option(COMP_BUILD_TESTS       "编译各组件单测"              OFF)
 
 # 已启用组件列表（供状态汇总与下游使用）
@@ -51,6 +52,11 @@ endif()
 if(COMP_BUILD_TRANSLATOR)
     add_subdirectory(components/translator)
     list(APPEND COMP_ENABLED_COMPONENTS translator)
+endif()
+
+if(COMP_BUILD_MSGBUS)
+    add_subdirectory(components/msgbus)
+    list(APPEND COMP_ENABLED_COMPONENTS msgbus)
 endif()
 
 # ---- 新组件模板（取消注释并按需修改）----
