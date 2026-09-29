@@ -1,0 +1,16 @@
+#ifndef MEMORY_IMAGE_GLOBAL_H
+#define MEMORY_IMAGE_GLOBAL_H
+
+#include <QtGlobal>
+
+#if defined(MEMORY_IMAGE_KIT_SHARED)
+#if defined(MEMORY_IMAGE_KIT_BUILD_LIB)
+#define MEMORY_IMAGE_KIT_EXPORT Q_DECL_EXPORT
+#else
+#define MEMORY_IMAGE_KIT_EXPORT Q_DECL_IMPORT
+#endif
+#else
+#define MEMORY_IMAGE_KIT_EXPORT
+#endif
+
+#endif // MEMORY_IMAGE_GLOBAL_H
