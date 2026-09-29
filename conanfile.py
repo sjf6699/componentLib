@@ -41,3 +41,6 @@ class ComponentLib(ConanFile):
             ["Qt5::Core", "Qt5::Gui", "Qt5::Qml", "Qt5::Quick", "Qt5::Concurrent"]
         self.cpp_info.components["translator"].libs = ["translator"]
         self.cpp_info.components["translator"].requires = ["Qt5::Core", "Qt5::Qml"]
+        self.cpp_info.components["memory_image_kit"].libs = ["memory_image_kit"]
+        self.cpp_info.components["memory_image_kit"].requires = \
+            ["Qt5::Core", "Qt5::Gui", "Qt5::Qml", "Qt5::Quick"]
