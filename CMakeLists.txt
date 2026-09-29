@@ -38,6 +38,7 @@ option(COMP_BUILD_EXAMPLES   "编译各组件示例 app"           ON)
 option(COMP_BUILD_LOADING_KIT "编译 LoadingKit 组件"       ON)
 option(COMP_BUILD_TRANSLATOR  "编译 Translator 组件"       ON)
 option(COMP_BUILD_MSGBUS      "编译 MsgBus 组件"           ON)
+option(COMP_BUILD_MEMORY_IMAGE_KIT "编译 MemoryImageKit 组件" ON)
 option(COMP_BUILD_TESTS       "编译各组件单测"              OFF)
 
 # 已启用组件列表（供状态汇总与下游使用）
@@ -57,6 +58,11 @@ endif()
 if(COMP_BUILD_MSGBUS)
     add_subdirectory(components/msgbus)
     list(APPEND COMP_ENABLED_COMPONENTS msgbus)
+endif()
+
+if(COMP_BUILD_MEMORY_IMAGE_KIT)
+    add_subdirectory(components/memory_image_kit)
+    list(APPEND COMP_ENABLED_COMPONENTS memory_image_kit)
 endif()
 
 # ---- 新组件模板（取消注释并按需修改）----
